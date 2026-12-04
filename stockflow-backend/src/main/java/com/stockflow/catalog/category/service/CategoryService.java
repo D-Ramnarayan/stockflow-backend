@@ -1,18 +1,19 @@
-package com.stockflow.catalog.service;
+package com.stockflow.catalog.category.service;
 
 import com.stockflow.common.exception.ConflictException;
 import com.stockflow.common.exception.ResourceNotFoundException;
-import com.stockflow.catalog.dto.CategoryResponse;
-import com.stockflow.catalog.dto.CreateCategoryRequest;
-import com.stockflow.catalog.dto.UpdateCategoryRequest;
-import com.stockflow.catalog.entity.Category;
-import com.stockflow.catalog.mapper.CategoryMapper;
-import com.stockflow.catalog.repository.CategoryRepository;
+import com.stockflow.catalog.category.dto.CategoryResponse;
+import com.stockflow.catalog.category.dto.CreateCategoryRequest;
+import com.stockflow.catalog.category.dto.UpdateCategoryRequest;
+import com.stockflow.catalog.category.entity.Category;
+import com.stockflow.catalog.category.mapper.CategoryMapper;
+import com.stockflow.catalog.category.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -43,13 +44,10 @@ public class CategoryService {
         return categoryMapper.toResponse(savedCategory);
     }
 
-    // GET ALL
-    public List<CategoryResponse> getAllCategories() {
-
-        return categoryRepository.findAllByOrderByNameAsc()
-                .stream()
-                .map(categoryMapper::toResponse)
-                .toList();
+    // GET ALL (database-level pagination)
+    public Page<CategoryResponse> getAllCategories(Pageable pageable) {
+        return categoryRepository.findAll(pageable)
+                .map(categoryMapper::toResponse);
     }
 
     // GET BY ID

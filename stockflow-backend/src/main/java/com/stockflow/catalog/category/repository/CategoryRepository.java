@@ -1,6 +1,6 @@
-package com.stockflow.catalog.repository;
+package com.stockflow.catalog.category.repository;
 
-import com.stockflow.catalog.entity.Category;
+import com.stockflow.catalog.category.entity.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

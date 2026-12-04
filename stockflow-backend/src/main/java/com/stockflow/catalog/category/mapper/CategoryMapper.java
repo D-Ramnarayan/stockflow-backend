@@ -1,9 +1,9 @@
-package com.stockflow.catalog.mapper;
+package com.stockflow.catalog.category.mapper;
 
-import com.stockflow.catalog.dto.CategoryResponse;
-import com.stockflow.catalog.dto.CreateCategoryRequest;
-import com.stockflow.catalog.dto.UpdateCategoryRequest;
-import com.stockflow.catalog.entity.Category;
+import com.stockflow.catalog.category.dto.CategoryResponse;
+import com.stockflow.catalog.category.dto.CreateCategoryRequest;
+import com.stockflow.catalog.category.dto.UpdateCategoryRequest;
+import com.stockflow.catalog.category.entity.Category;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;

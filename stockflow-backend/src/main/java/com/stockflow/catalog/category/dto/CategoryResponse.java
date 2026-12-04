@@ -1,4 +1,4 @@
-package com.stockflow.catalog.dto;
+package com.stockflow.catalog.category.dto;
 
 import java.time.Instant;
 import java.util.UUID;
